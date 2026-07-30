@@ -271,7 +271,7 @@ void GameEngine::handleInput() {
         if (event.type == Event::MouseButtonPressed) {
             if (event.mouseButton.button == Mouse::Left) {
                 Vector2f mousePos(event.mouseButton.x, event.mouseButton.y);
-                if (currentState == START_MENU || currentState == MENU) {
+                if (currentState == START_MENU) {
                     if (startButtonSprite.getGlobalBounds().contains(mousePos)) {
                         currentState = NAME_ENTRY;
                         playerName = "";
@@ -286,6 +286,10 @@ void GameEngine::handleInput() {
                     currentState = NAME_ENTRY;
                     playerName = "";
                     cout << "Entering NAME ENTRY state\n";
+                }
+                if (event.key.code == Keyboard::L) {
+                    currentState = LEADERBOARD;
+                    cout << "Opening LEADERBOARD from START_MENU\n";
                 }
                 if (event.key.code == Keyboard::Escape) {
                     window.close();
@@ -302,18 +306,18 @@ void GameEngine::handleInput() {
                         cout << "Name cannot be empty!\n";
                     }
                 }
-            }
-            else if (currentState == MENU) {
-                if (event.key.code == Keyboard::Enter) {
-                    currentState = NAME_ENTRY;
-                    playerName = "";
+                else if (event.key.code == Keyboard::BackSpace) {
+                    if (playerName.length() > 0) {
+                        playerName.pop_back();
+                        cout << "Name after backspace: " << playerName << endl;
+                    }
                 }
-                else if (event.key.code == Keyboard::L) {
-                    currentState = LEADERBOARD;
-                }
-            }
+            }           
             else if (currentState == PLAYING) {
-                if (event.key.code == Keyboard::Escape || event.key.code == Keyboard::P) {
+                    if (event.key.code == Keyboard::Escape) {
+                        window.close();
+                }
+                else if (event.key.code == Keyboard::P) {
                     backgroundMusic.pause();
                     currentState = PAUSED;
                 }
@@ -340,10 +344,16 @@ void GameEngine::handleInput() {
                 if (event.key.code == Keyboard::Space) {
                     currentState = LEADERBOARD;
                 }
+                else if (event.key.code == Keyboard::Escape) {
+                    window.close();
+                }
             }
             else if (currentState == LEADERBOARD) {
                 if (event.key.code == Keyboard::Enter || event.key.code == Keyboard::Space) {
-                    currentState = MENU;
+                    currentState = START_MENU;
+                }
+                else if (event.key.code == Keyboard::Escape) {
+                    window.close();
                 }
             }
         }
@@ -749,6 +759,7 @@ void GameEngine::renderStartMenu() {
     exitText.setString("Press ESC to Exit");
     exitText.setOrigin(exitText.getLocalBounds().width / 2.0f, exitText.getLocalBounds().height / 2.0f);
     exitText.setPosition(600, 700);
+    window.draw(menuLeaderboard);
     window.draw(exitText);
 }
 
@@ -814,12 +825,6 @@ void GameEngine::renderNameEntry() {
     charCount.setOrigin(charCount.getLocalBounds().width / 2.0f, 0);
     charCount.setPosition(600, 560);
     window.draw(charCount);
-}
-
-void GameEngine::renderMenu() {
-    window.draw(titleSprite);
-    window.draw(startButtonSprite);
-    window.draw(menuLeaderboard);
 }
 
 void GameEngine::renderGameOver() {
@@ -1105,9 +1110,6 @@ void GameEngine::run() {
         }
         else if (currentState == NAME_ENTRY) {
             renderNameEntry();
-        }
-        else if (currentState == MENU) {
-            renderMenu();
         }
         else if (currentState == PLAYING) {
             renderGame();

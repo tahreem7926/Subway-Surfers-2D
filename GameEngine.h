@@ -14,7 +14,6 @@ using namespace std;
 enum GameState {
     START_MENU,
     NAME_ENTRY,
-    MENU,
     PLAYING,
     PAUSED,
     GAME_OVER,
@@ -88,7 +87,6 @@ private:
     void renderGame();
     void renderStartMenu();
     void renderNameEntry();
-    void renderMenu();
     void renderGameOver();
     void renderLeaderboard();
     void reset();
