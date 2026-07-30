@@ -1,3 +1,0 @@
-C:/Users/Tehreem/Downloads/Subway-Surfers-2D/out/build/mingw-debug/CMakeFiles/subwaysurfers.dir
-C:/Users/Tehreem/Downloads/Subway-Surfers-2D/out/build/mingw-debug/CMakeFiles/edit_cache.dir
-C:/Users/Tehreem/Downloads/Subway-Surfers-2D/out/build/mingw-debug/CMakeFiles/rebuild_cache.dir
