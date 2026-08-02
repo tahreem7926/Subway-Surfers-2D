@@ -85,4 +85,4 @@ Run the executable from the build output directory. Game assets are copied there
 
 ## License
 
-[MIT]
+MIT
