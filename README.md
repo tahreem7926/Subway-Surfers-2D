@@ -1,4 +1,4 @@
-# Subway Surfers 2D
+# 🛹Subway Surfers 2D
 
 A 2D endless-runner clone built in C++ with SFML, inspired by Subway Surfers. Dodge trains, barriers, cones, and fences across three lanes while collecting coins and power-ups.
 
@@ -8,7 +8,7 @@ A 2D endless-runner clone built in C++ with SFML, inspired by Subway Surfers. Do
 - Collect coins for score, power-ups for temporary abilities
 - Compete against your own high score and a local top-3 leaderboard
 
-## Controls
+## 🎮Controls
 
 | Action       | Key(s)          |
 |--------------|-----------------|
@@ -20,7 +20,7 @@ A 2D endless-runner clone built in C++ with SFML, inspired by Subway Surfers. Do
 | Leaderboard  | `L`             |
 | Exit         | `Esc` (from menu) |
 
-## Power-Ups
+## ⚡Power-Ups
 
 | Power-Up      | Effect                                  | Duration |
 |---------------|------------------------------------------|----------|
@@ -43,7 +43,7 @@ A 2D endless-runner clone built in C++ with SFML, inspired by Subway Surfers. Do
 - [SFML 2.6](https://www.sfml-dev.org/) (graphics, window, audio, system)
 - CMake build system
 
-## Building from Source
+## 🛠️Building from Source
 
 ### Prerequisites
 - CMake ≥ 3.10
