@@ -6,7 +6,7 @@ A 2D endless-runner clone built in C++ with SFML, inspired by Subway Surfers. Do
 
 - Run endlessly across 3 lanes, dodging obstacles that get faster as your score climbs
 - Collect coins for score, power-ups for temporary abilities
-- Compete against your own high score and a local top-3 leaderboard
+- Compete against own high score and a local top-3 leaderboard
 
 ## 🎮Controls
 
