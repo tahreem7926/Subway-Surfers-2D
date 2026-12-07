@@ -1,6 +1,13 @@
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="Subway Surfers 2D: Endless runner with trains, obstacles, power-ups and a file-based leaderboard.">
+</p>
+
 # 🛹Subway Surfers 2D
 
 A 2D endless-runner clone built in C++ with SFML, inspired by Subway Surfers. Dodge trains, barriers, cones, and fences across three lanes while collecting coins and power-ups.
+
+<!-- Screenshot: save one as assets/screenshot.png (suggested: a short GIF of a run with coins and power-ups),
+     then replace this comment with: <p align="center"><img src="assets/screenshot.png" width="85%" alt="Subway Surfers 2D screenshot"></p> -->
 
 ## Gameplay
 
@@ -86,3 +93,7 @@ Run the executable from the build output directory. Game assets are copied there
 ## License
 
 MIT
+
+---
+
+<p align="center"><sub>Part of the work at <a href="https://github.com/tahreem7926">github.com/tahreem7926</a></sub></p>
